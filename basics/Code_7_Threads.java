@@ -1,12 +1,15 @@
 // Threads ---> They are used to run multiple tasks at a time in a process.
+// A Thread is a light-weight sub-process and smallest of execution within a process.
+// Multi-threading:
+// Multi-threading is a process of executing multiple-threads currently within a program.
 // Types ---> 1) By Extending Thread Class
 //            2) By implementing Runnable Interface
 
 // Type-1 :
 class ThreadClass1 extends Thread {
     @Override // This Method is always overrided
-    public void run() { // run() => Thread method (or) function 
-        for(int i = 1; i <= 5; i++) {
+    public void run() { // run() => Thread method (or) function
+        for (int i = 1; i <= 5; i++) {
             System.out.println("Thread 1 : Washing my Clothes.");
             System.out.println("There are so many clothes. so, I am Sad!");
         }
@@ -14,9 +17,9 @@ class ThreadClass1 extends Thread {
 }
 
 class ThreadClass2 extends Thread {
-    @Override 
+    @Override
     public void run() {
-        for(int i = 1; i <= 5; i++) {
+        for (int i = 1; i <= 5; i++) {
             System.out.println("Thread 2 : Checking the Cooker Whistles.");
             System.out.println("I got 2 whitles till now!");
         }
@@ -26,7 +29,7 @@ class ThreadClass2 extends Thread {
 // Type-2:
 class ThreadRunnable1 implements Runnable {
     public void run() {
-        for(int i = 1; i <= 10; i++) {
+        for (int i = 1; i <= 10; i++) {
             System.out.println("I am.. Iron man!");
             System.out.println("I love u 3000");
             System.out.println("Hells answer me.. for i am Doom!");
@@ -37,7 +40,7 @@ class ThreadRunnable1 implements Runnable {
 
 class ThreadRunnable2 implements Runnable {
     public void run() {
-        for(int i = 1; i <= 10; i++) {
+        for (int i = 1; i <= 10; i++) {
             System.out.println("I am the Reverse Flash...");
             System.out.println("I am always one step ahead!");
         }
@@ -50,15 +53,16 @@ class ThreadPriority extends Thread {
     public ThreadPriority(String name) {
         super(name);
     }
-    @Override 
+
+    @Override
     public void run() {
-        System.out.println("Avenger Hero Name : "+this.getName());
+        System.out.println("Avenger Hero Name : " + this.getName());
     }
 }
 
 /* Waiting method => join() */
 class ThreadWaiting1 extends Thread {
-    @Override 
+    @Override
     public void run() {
         System.out.println("\nThread : Thank you\n");
         try {
@@ -70,22 +74,43 @@ class ThreadWaiting1 extends Thread {
 }
 
 class ThreadWaiting2 extends Thread {
-    @Override 
+    @Override
     public void run() {
         System.out.println("\nThread : Thank you so much\n");
         try {
             Thread.sleep(2000); // 2 seconds
-        } catch(InterruptedException e) {
+        } catch (InterruptedException e) {
             e.printStackTrace();
         }
     }
 }
 
+class mainTask {
+    void printMsg() {
+        System.out.println("Message from parent class is running..");
+    }
+}
+
+class printTask extends mainTask implements Runnable {
+    public void run() {
+        printMsg(); // msg from parent class is displayed!
+    }
+}
+
+
+
 public class Code_7_Threads {
     public static void main(String[] args) {
-        System.out.println(Thread.currentThread().getName()); // main Thread
-        
-        System.out.println("\nThread method-1\n");
+        // System.out.println(Thread.currentThread().getName()); // main Thread
+
+        // (or)
+
+        Thread t = Thread.currentThread();
+
+        System.out.println("Current Thread Name : " + t.getName());
+        System.out.println("Thread Priority : " + t.getPriority());
+
+        System.out.println("\nThread Method-1\n");
 
         ThreadClass1 t1 = new ThreadClass1();
         ThreadClass2 t2 = new ThreadClass2();
@@ -97,7 +122,7 @@ public class Code_7_Threads {
         t1.run();
         t2.run();
 
-        System.out.println("\nThread method-2\n");
+        System.out.println("\nThread Method-2\n");
 
         ThreadRunnable1 tr1 = new ThreadRunnable1();
         Thread th1 = new Thread(t1);
@@ -109,6 +134,14 @@ public class Code_7_Threads {
 
         tr1.run();
         tr2.run();
+
+        System.out.println("\nThread Method-2 --> Extends class\n");
+
+        printTask obj = new printTask();
+
+        Thread m1 = new Thread(obj); // m1 --> main Task 1
+
+        m1.start(); // directly calls run method
 
         System.out.println("\nThread Priority\n");
 
@@ -136,7 +169,7 @@ public class Code_7_Threads {
         tw1.start(); // first this runs
         try {
             tw1.join();
-        } catch(Exception e) {
+        } catch (Exception e) {
             System.out.println(e);
         }
         tw2.start(); // after tw1 this runs
