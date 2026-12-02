@@ -1,0 +1,3 @@
+INFO : Application Started!
+WARN : Memeory uasge at 80%
+ERROR: Database connectivity error
