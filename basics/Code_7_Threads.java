@@ -80,7 +80,7 @@ class ThreadWaiting2 extends Thread {
         try {
             Thread.sleep(2000); // 2 seconds
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            e.printStackTrace(); // prints the expection name and error message
         }
     }
 }

@@ -45,8 +45,9 @@ class sharedData {
 public class Code_7_1_Threads {
     static Object spoon = new Object();
     static Object fork = new Object();
+    public static final Object lock = new Object();
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         System.out.println("Synchoronization Method Example\n");
 
         BankAcc bc1 = new BankAcc();
@@ -97,7 +98,7 @@ public class Code_7_1_Threads {
         Thread producer = new Thread(() -> {
             try {
                 d1.produce(1000);
-            } catch(InterruptedException e) {
+            } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
         });
@@ -105,12 +106,63 @@ public class Code_7_1_Threads {
         Thread consumer = new Thread(() -> {
             try {
                 d1.consume();
-            } catch(InterruptedException e) {
+            } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
         });
 
         producer.start();
         consumer.start();
+
+
+        System.out.println("\n--isAlive() Method Example--\n");
+        Thread worker = new Thread(() -> {
+            synchronized (lock) {
+                try {
+                    System.out.println("Worker: Waiting for signal...");
+                    lock.wait(); // waits until notify
+                    System.out.println("Worker : Signal received! Working...");
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                System.out.println("Worker: Work finished!");
+            }
+        });
+
+        worker.start();
+        Thread.sleep(200);
+
+        System.out.println("Is the worker Alive (Before notify) : " + worker.isAlive());
+
+        synchronized (lock) {
+            lock.notify();
+        }
+
+        worker.join(); // waits until the work finished
+
+        System.out.println("Is the worker Alive (After join) : " + worker.isAlive());
+
+        // Daemon Thread - (specially used for runnning background tasks)
+        System.out.println("\n--Daemon Thread--\n");
+
+        Thread DaemonThread = new Thread(() -> {
+            while(true) { // infinite loop
+                System.out.println("Daemon Thread is running background tasks..\n");
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+
+        DaemonThread.setDaemon(true); // mark it as daemon Thread
+        DaemonThread.start();
+
+        System.out.println("Main Thread task is running...\n");
+        Thread.sleep(1500); // main thread works for 1.5s
+        // as the main thread is terminated so the same works for the daemon thread too.
+        System.out.println("Main Thread task is Completed!"); 
     }
 }
