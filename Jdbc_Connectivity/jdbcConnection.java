@@ -8,7 +8,7 @@ public class jdbcConnection {
 
         // IF NOT EXISTS --> creates table only if it doesn't exist
         // PRIMARY KEY --> Used to ignore duplicate (in this case, duplicate id's)
-        String sqlQuery1 = "CREATE TABLE IF NOT EXISTS STUDENT ("
+        String sqlQuery1 = "CREATE TABLE IF NOT EXISTS Student ("
                 + "id INTEGER PRIMARY KEY, "
                 + "name TEXT NOT NULL, "
                 + "branch TEXT"
@@ -34,25 +34,53 @@ public class jdbcConnection {
             // DELETE)
             // Returns int: number of rows affected (0 for CREATE TABLE)
             // IGNORE --> prevents duplicates for multiple runs
-            st.executeUpdate("INSERT OR IGNORE INTO STUDENT (id, name, branch) "
+            st.executeUpdate("INSERT OR IGNORE INTO Student (id, name, branch) "
                     + "VALUES (699, 'Tharun', 'CSE'), (576, 'Bhargav', 'CSE') ");
 
             // It represents a temporary tabular result set
-            ResultSet rs = st.executeQuery("SELECT * FROM STUDENT");
+            ResultSet rs = st.executeQuery("SELECT * FROM Student"); // Read Data from database
 
             // rs.next() --> Moves the ResultSet cursor forward by one row (returns false
             // when no rows remain)
             // in this case, it is the column data
             // getString("label_name") --> gets the data from database
-            System.out.println("\nTabular Data inside student database : ");
+            System.out.println("\nTabular Data inside Student Database : ");
             System.out.println("\nID\tName\tBranch");
-            System.out.println("-------------------");
+            System.out.println("------------------------");
             while (rs.next()) {
                 int id = rs.getInt("id");
                 String name = rs.getString("name");
                 String branch = rs.getString("branch");
                 System.out.println(id + "\t" + name + "\t" + branch);
             }
+
+            // Update the database data
+            st.executeUpdate("UPDATE Student SET branch = 'EEE' WHERE id = 699;");
+
+            // re-initialize the resultset
+            rs = st.executeQuery("SELECT branch FROM Student");
+
+            System.out.println("\nUpdated Tabular Data of Branches : \n");
+            int i = 0;
+            while (rs.next()) {
+                System.out.println("Branch of person-" + (i + 1) + " : " + rs.getString("branch"));
+                i++;
+            }
+
+            // delete the data from database
+            st.executeUpdate("DELETE FROM Student WHERE id = 576;");
+
+            rs = st.executeQuery("SELECT * FROM Student");
+
+            System.out.println("\nUpdated Tabular Data with one row deletion : \n");
+            System.out.println("Id\tName\tBranch");
+            System.out.println("----------------------");
+            while(rs.next()) {
+                int id = rs.getInt("id");
+                String name = rs.getString("name");
+                String branch = rs.getString("branch");
+                System.out.println(id+ "\t" +name+ "\t" +branch);
+            }   
 
             // close them in order
             rs.close();
