@@ -38,15 +38,21 @@ public class jdbcConnection {
                     + "VALUES (699, 'Tharun', 'CSE'), (576, 'Bhargav', 'CSE') ");
 
             // It represents a temporary tabular result set
-            ResultSet rs = st.executeQuery("SELECT name FROM STUDENT");
+            ResultSet rs = st.executeQuery("SELECT * FROM STUDENT");
 
             // rs.next() --> Moves the ResultSet cursor forward by one row (returns false
             // when no rows remain)
             // in this case, it is the column data
             // getString("label_name") --> gets the data from database
-            System.out.println("\nTabular Column Data : ");
-            while (rs.next())
-                System.out.println("Column Data : " + rs.getString("name"));
+            System.out.println("\nTabular Data inside student database : ");
+            System.out.println("\nID\tName\tBranch");
+            System.out.println("-------------------");
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                String name = rs.getString("name");
+                String branch = rs.getString("branch");
+                System.out.println(id + "\t" + name + "\t" + branch);
+            }
 
             // close them in order
             rs.close();
