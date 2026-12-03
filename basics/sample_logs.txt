@@ -1,0 +1,3 @@
+INFO : Application started!
+WARN : Memory usage at 80%
+ERROR: Database Connectivity error

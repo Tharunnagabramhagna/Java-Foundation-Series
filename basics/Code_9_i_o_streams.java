@@ -1,5 +1,4 @@
 import java.io.*;
-import java.util.*;
 
 // InputStream is an abstract class in the java.io package used for reading byte-oriented data.
 
@@ -113,26 +112,26 @@ public class Code_9_i_o_streams {
         // BufferedOutputStream
         System.out.println("\n--BufferedOutputStream--\n");
         String str = "Let's Get Started.";
-        try(BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream("data2.txt"))) {
+        try (BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream("data2.txt"))) {
             bos.write(str.getBytes());
             System.out.println("Written data in data2.txt successfully!");
-        } catch(IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
         // BufferedInputStram
-        try(BufferedInputStream bis = new BufferedInputStream(new FileInputStream("data2.txt"))) {
+        try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream("data2.txt"))) {
             int ch;
-            while((ch = bis.read()) != -1)
-                System.out.print((char)ch);
+            while ((ch = bis.read()) != -1)
+                System.out.print((char) ch);
             System.out.println("\nDisplayed the Data of data2.txt successfully.");
-        } catch(IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
         // BufferedWriter
         System.out.println("\n--BufferedWriter--\n");
-        try(BufferedWriter bw = new BufferedWriter(new FileWriter("simple_logs.txt"))) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("simple_logs.txt"))) {
             bw.write("INFO : Application Started!");
             bw.newLine();
             bw.write("WARN : Memeory uasge at 80%");
@@ -140,21 +139,21 @@ public class Code_9_i_o_streams {
             bw.write("ERROR: Database connectivity error");
             bw.newLine();
             System.out.println("Written Data in simple_logs.txt successfully.\n");
-        } catch(IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
-        
+
         // BufferedReader
         System.out.println("\n--BufferedReader\n");
-        try(BufferedReader bo = new BufferedReader(new FileReader("simple_logs.txt"))) {
+        try (BufferedReader bo = new BufferedReader(new FileReader("simple_logs.txt"))) {
             String line;
             int lineNo = 1;
 
-            while((line = bo.readLine()) != null) {
-                System.out.println("Line "+lineNo+" -> "+line);
+            while ((line = bo.readLine()) != null) {
+                System.out.println("Line " + lineNo + " -> " + line);
                 lineNo++;
             }
-        } catch(IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
