@@ -1,0 +1,8 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "Jdbc_Connectivity/sqlite-jdbc-3.54.1.0.jar"
+    ],
+    "java.debug.settings.workingDirectory": "${fileDirname}",
+    "java.debug.settings.vmArgs": "--enable-native-access=ALL-UNNAMED"
+}
