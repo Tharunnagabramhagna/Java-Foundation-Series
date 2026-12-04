@@ -11,7 +11,7 @@ public class MyApplication extends Application {
     public void start(Stage stage) {
         // Text inside the window
         Label label = new Label("My First JavaFX Application!");
-        // Layout That stores the text inside the window
+        // Layout That storesthe text inside the window
         // Default : cenetered
         StackPane root = new StackPane(label);
         // Inputs the layout into scene of window

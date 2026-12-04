@@ -13,7 +13,7 @@ public class buttonDemo extends Application {
         Label label = new Label("Welcome to the GUI!");
         Button b = new Button("Click Me!");
 
-        // Performs the event handler in GUI
+        // Performs the event handler in JavaFX
         b.setOnAction( e -> {
             label.setText("Button Clicked!");
         });
