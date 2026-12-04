@@ -1,8 +1,16 @@
 {
-    "java.project.referencedLibraries": [
-        "lib/**/*.jar",
-        "Jdbc_Connectivity/sqlite-jdbc-3.54.1.0.jar"
-    ],
-    "java.debug.settings.workingDirectory": "${fileDirname}",
-    "java.debug.settings.vmArgs": "--enable-native-access=ALL-UNNAMED"
+  "java.project.referencedLibraries": [
+    "lib/**/*.jar",
+    "Jdbc_Connectivity/sqlite-jdbc-3.54.1.0.jar",
+    "c:\\javafx-sdk-17.0.21\\lib\\javafx.base.jar",
+    "c:\\javafx-sdk-17.0.21\\lib\\javafx.controls.jar",
+    "c:\\javafx-sdk-17.0.21\\lib\\javafx.fxml.jar",
+    "c:\\javafx-sdk-17.0.21\\lib\\javafx.graphics.jar",
+    "c:\\javafx-sdk-17.0.21\\lib\\javafx.media.jar",
+    "c:\\javafx-sdk-17.0.21\\lib\\javafx.swing.jar",
+    "c:\\javafx-sdk-17.0.21\\lib\\javafx.web.jar",
+    "c:\\javafx-sdk-17.0.21\\lib\\javafx-swt.jar"
+  ],
+  "java.debug.settings.workingDirectory": "${fileDirname}",
+  "java.debug.settings.vmArgs": "--enable-native-access=ALL-UNNAMED --module-path \"C:/javafx-sdk-17.0.21/lib\" --add-modules javafx.controls,javafx.fxml"
 }
