@@ -4,7 +4,7 @@ import java.io.*;
 
 // OutputStream is an abstract class in the java.io package used for writing byte-oriented data to a destination.
 
-public class Code_9_i_o_streams {
+public class Code_08_i_o_streams {
     public static void main(String[] args) throws IOException {
         System.out.println("\n--InputStream--\n");
         byte[] data = { 65, 66, 67, 68 };

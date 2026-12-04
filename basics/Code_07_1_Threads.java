@@ -42,7 +42,7 @@ class sharedData {
     }
 }
 
-public class Code_7_1_Threads {
+public class Code_07_1_Threads {
     static Object spoon = new Object();
     static Object fork = new Object();
     public static final Object lock = new Object();

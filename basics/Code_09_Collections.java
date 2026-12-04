@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class Code_10_Collections {
+public class Code_09_Collections {
     public static void main(String[] args) {
         // List Collection-1 (ArrayList)
         List<String> names = new ArrayList<>();

@@ -99,7 +99,7 @@ class printTask extends mainTask implements Runnable {
 
 
 
-public class Code_7_Threads {
+public class Code_07_Threads {
     public static void main(String[] args) {
         // System.out.println(Thread.currentThread().getName()); // main Thread
 
